@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trim Recording</title>
+  </head>
+  <body class="bg-neutral-900 text-white flex flex-col h-screen p-4 gap-3 overflow-hidden select-none">
+
+    <!-- Video preview -->
+    <div class="flex-1 min-h-0 bg-black rounded-xl overflow-hidden flex items-center justify-center">
+      <video id="video" class="max-w-full max-h-full" preload="metadata"></video>
+    </div>
+
+    <!-- Time labels -->
+    <div class="flex items-center justify-between text-xs px-1 flex-shrink-0">
+      <span id="in-display" class="text-blue-400 font-mono">00:00.0</span>
+      <span id="sel-display" class="text-neutral-500">Load a recording to trim</span>
+      <span id="out-display" class="text-blue-400 font-mono">00:00.0</span>
+    </div>
+
+    <!-- Timeline -->
+    <div id="track" class="relative flex-shrink-0 rounded-lg bg-neutral-800" style="height:44px;cursor:pointer;">
+      <!-- Selected region -->
+      <div id="selection" class="absolute inset-y-0 pointer-events-none"
+           style="background:rgba(59,130,246,0.22);border-left:2px solid #3b82f6;border-right:2px solid #3b82f6;left:0%;width:100%;"></div>
+      <!-- Playhead -->
+      <div id="playhead" class="absolute inset-y-0 w-0.5 pointer-events-none"
+           style="background:rgba(255,255,255,0.85);left:0%;"></div>
+      <!-- In handle -->
+      <div id="in-handle" class="absolute inset-y-0 rounded-l cursor-ew-resize z-10"
+           style="width:10px;background:#3b82f6;left:0%;"></div>
+      <!-- Out handle -->
+      <div id="out-handle" class="absolute inset-y-0 rounded-r cursor-ew-resize z-10"
+           style="width:10px;background:#3b82f6;left:100%;transform:translateX(-100%);"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="btn-play"
+        class="px-4 py-2 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-sm font-medium transition-colors flex-shrink-0">
+        ▶ Preview
+      </button>
+      <p id="status" class="flex-1 text-xs text-neutral-500 truncate px-1">Original is already saved. Export creates a separate trimmed copy.</p>
+      <button id="btn-cancel"
+        class="px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-400 transition-colors flex-shrink-0">
+        Skip trimming
+      </button>
+      <button id="btn-export"
+        class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold transition-colors flex-shrink-0">
+        ✂️ Export Trimmed
+      </button>
+    </div>
+
+    <script type="module" src="./src/trim.ts"></script>
+  </body>
+</html>

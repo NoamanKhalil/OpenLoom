@@ -1,0 +1,39 @@
+appId: com.openloom.app
+productName: OpenLoom
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - out/**/*
+  - "!**/*.map"
+
+# Copy the ffmpeg binary outside of the asar so it can be spawned as a process
+extraResources:
+  - from: node_modules/ffmpeg-static/ffmpeg
+    to: ffmpeg
+
+mac:
+  icon: resources/icon.png
+  category: public.app-category.video
+  # Set identity to null to skip code signing (for local/dev builds).
+  # To distribute: set to your Apple Developer identity string and enable hardenedRuntime.
+  identity: null
+  hardenedRuntime: false
+  entitlementsInherit: build/entitlements.mac.plist
+
+dmg:
+  title: OpenLoom
+  writeUpdateInfo: false
+  window:
+    width: 540
+    height: 380
+  contents:
+    - x: 130
+      y: 190
+      type: file
+    - x: 410
+      y: 190
+      type: link
+      path: /Applications

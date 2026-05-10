@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #preview {
+        pointer-events: auto;
+        cursor: crosshair;
+        z-index: 10;
+      }
+
+      #canvas { z-index: 9; }
+
+      /* Laser dot */
+      #laser {
+        position: fixed;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,59,48,0.95) 30%, rgba(255,59,48,0) 100%);
+        box-shadow: 0 0 8px 3px rgba(255,59,48,0.6);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        z-index: 20;
+      }
+
+      /* Toolbar */
+      #toolbar {
+        display: none;
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        align-items: center;
+        gap: 6px;
+        background: rgba(18, 18, 18, 0.9);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 14px;
+        padding: 8px 12px;
+        backdrop-filter: blur(12px);
+        z-index: 30;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: auto;
+      }
+
+      .divider {
+        width: 1px;
+        height: 22px;
+        background: rgba(255,255,255,0.15);
+        margin: 0 2px;
+      }
+
+      .tool-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: rgba(255,255,255,0.7);
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.1s, color 0.1s;
+      }
+      .tool-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+      .tool-btn.active { background: rgba(255,255,255,0.18); color: #fff; }
+
+      .color-btn {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: transform 0.1s, border-color 0.1s;
+        flex-shrink: 0;
+      }
+      .color-btn:hover { transform: scale(1.15); }
+      .color-btn.active { border-color: #fff; transform: scale(1.15); }
+
+      .action-btn {
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: rgba(255,255,255,0.6);
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: background 0.1s, color 0.1s;
+      }
+      .action-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+      #btn-close {
+        color: rgba(255,100,100,0.8);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #btn-close:hover { background: rgba(255,59,48,0.2); color: #ff3b30; }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <canvas id="preview"></canvas>
+    <div id="laser"></div>
+
+    <div id="toolbar">
+      <button class="tool-btn" data-tool="pen" title="Pen (P)">✏️</button>
+      <button class="tool-btn" data-tool="arrow" title="Arrow (A)">↗</button>
+      <button class="tool-btn" data-tool="rect" title="Rectangle (R)">▭</button>
+      <button class="tool-btn" data-tool="highlight" title="Highlight (H)">🖍</button>
+      <button class="tool-btn" data-tool="laser" title="Laser (L)">🔴</button>
+
+      <div class="divider"></div>
+
+      <button class="color-btn" data-color="#ff3b30" style="background:#ff3b30" title="Red"></button>
+      <button class="color-btn" data-color="#ff9f0a" style="background:#ff9f0a" title="Orange"></button>
+      <button class="color-btn" data-color="#ffd60a" style="background:#ffd60a" title="Yellow"></button>
+      <button class="color-btn" data-color="#30d158" style="background:#30d158" title="Green"></button>
+      <button class="color-btn" data-color="#0a84ff" style="background:#0a84ff" title="Blue"></button>
+      <button class="color-btn" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+
+      <div class="divider"></div>
+
+      <button class="action-btn" id="btn-undo" title="Undo (⌘Z)">↩ Undo</button>
+      <button class="action-btn" id="btn-clear" title="Clear all">🗑 Clear</button>
+
+      <div class="divider"></div>
+
+      <button class="action-btn" id="btn-close" title="Exit annotation (Esc)">✕ Done</button>
+    </div>
+
+    <script type="module" src="./src/annotate.ts"></script>
+  </body>
+</html>
